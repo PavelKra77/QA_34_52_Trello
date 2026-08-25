@@ -24,5 +24,6 @@ public class LoginTests extends AppManager {
                 .isUrlContainsText("boards"));
 
 
+
     }
 }
