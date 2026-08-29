@@ -25,6 +25,21 @@ public class BoardsPage extends BasePage{
     WebElement inputBoardTitle;
     @FindBy(xpath = "//button[@data-testid='create-board-submit-button']")
     WebElement btnCreate;
+    @FindBy(xpath = "//h2[text()='Board deleted.']")
+    WebElement popUpMessageBoardDeleted;
+    @FindBy(xpath = "//*[@data-testid='header-member-menu-button']")
+    WebElement btnAccount;
+    @FindBy(xpath = "//span[text()='Manage account']")
+    WebElement btnManageAccount;
+
+    public void openMyAccount(){
+        clickWait(btnAccount);
+        clickWait(btnManageAccount);
+    }
+
+    public boolean validatePopUpMessageBoardDeleted(String text){
+        return isTextInElementPresent(popUpMessageBoardDeleted, text);
+    }
 
     public boolean isButtonCreateNotClickable(){
         return new WebDriverWait(driver, Duration.ofSeconds(5))

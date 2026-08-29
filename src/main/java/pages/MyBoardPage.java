@@ -20,6 +20,10 @@ public class MyBoardPage extends BasePage {
     WebElement btnCloseBoard;
     @FindBy(xpath = "//button[@class='ybVBgfOiuWZJtD Bs17adKBbSQrdA Y8VSmRstKSzhJH']")
     WebElement btnClose;
+    @FindBy(css = "[data-testid='close-board-delete-board-button']")
+    WebElement btnDeleteBoard;
+    @FindBy(xpath = "//*[@data-testid='close-board-delete-board-confirm-button']")
+    WebElement btnDelete;
 
 
     public boolean validateBoardName(String text){
@@ -30,6 +34,11 @@ public class MyBoardPage extends BasePage {
         clickWait(btnDots);
         clickWait(btnCloseBoard);
         clickWait(btnClose);
+        pause(2000);
+        //driver.navigate().refresh();
+        clickWait(btnDots);
+        clickWait(btnDeleteBoard);
+        clickWait(btnDelete);
 
     }
 }
